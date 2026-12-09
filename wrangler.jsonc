@@ -1,0 +1,11 @@
+{
+  "name": "faiz-portfolio",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    // Only the video goes through the Worker; everything else is served straight from assets.
+    "run_worker_first": ["/hero/*"]
+  }
+}

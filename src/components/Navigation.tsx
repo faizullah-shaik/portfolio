@@ -85,7 +85,7 @@ export default function Navigation() {
       <header className={`nav ${scrolled ? "is-scrolled" : ""}`}>
         <div className="nav-inner">
           <a href="#top" onClick={go("top")} className="nav-brand" aria-label={`${PROFILE.name}, back to top`}>
-            <span className="nav-mark">{PROFILE.initials}</span>
+            <span className="nav-mark" aria-hidden>{PROFILE.initials}</span>
             <span className="nav-name">{PROFILE.name}</span>
           </a>
 

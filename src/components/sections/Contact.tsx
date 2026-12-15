@@ -114,7 +114,7 @@ export default function Contact() {
                   <textPath href="#badge-circle">{badge}</textPath>
                 </text>
               </svg>
-              <span className="ct-badge-dot">↗</span>
+              <span className="ct-badge-dot" aria-hidden>↗</span>
             </a>
           </div>
         </div>

@@ -3,6 +3,9 @@
  * Components only read from this file. Edit here to update the site.
  */
 
+/** Canonical address of the site, used for social previews, the sitemap and structured data. */
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://faizullah-shaik.github.io";
+
 export type Profile = {
   name: string;
   fullName: string;

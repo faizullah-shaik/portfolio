@@ -125,7 +125,7 @@ function IdCard() {
                 <span>WHAT I AM</span>
               </div>
               <ul className="idc-list">
-                <li>{PROFILE.role}, 5+ years hands-on</li>
+                <li>{PROFILE.role}, 6+ years in DevOps</li>
                 <li>{master?.title}, University of Windsor</li>
                 <li>Kubernetes &amp; OpenShift at scale with Helm</li>
                 <li>{CERTIFICATIONS[0].title}</li>
@@ -192,7 +192,7 @@ export default function About() {
             {[
               ["Location", PROFILE.location],
               ["Education", `${master?.title}, ${master?.place.split(",")[0]}`],
-              ["Current role", "DevOps Consultant, CIBC"],
+              ["Current role", "Senior Consultant, DevOps, CIBC"],
               ["Status", PROFILE.workEligibility],
               ["Email", PROFILE.email],
             ].map(([k, v], i) => (

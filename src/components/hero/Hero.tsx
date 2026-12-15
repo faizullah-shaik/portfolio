@@ -132,7 +132,7 @@ export default function Hero() {
           onEnded={onEnded}
           preload="auto"
           poster="hero/hero-poster.jpg"
-          aria-label={`Animated 3D character of ${PROFILE.name} walking in, waving and saying: Hi, I'm Faiz. I'm a DevOps consultant building CI/CD pipelines and cloud deployments on Kubernetes and Azure.`}
+          aria-label={`Animated 3D character of ${PROFILE.name} walking in, waving and saying: Hi, I'm Faiz. I'm a senior DevOps consultant building CI/CD pipelines and cloud deployments on Kubernetes and Azure.`}
         >
           <source src="hero/hero.mp4" type="video/mp4" />
           <source src="hero/hero.webm" type="video/webm" />
@@ -163,13 +163,13 @@ export default function Hero() {
           <p className="tag">{PROFILE.location}</p>
           <h1 id="hero-title" className="hero-title">
             <span className="hero-hi">Hi, I&apos;m {PROFILE.name}.</span>{" "}
-            DevOps <em>Consultant.</em>
+            Senior DevOps <em>Consultant.</em>
           </h1>
         </div>
         <div className="hero-right">
           <p className="hero-sub">
-            5+ years of CI/CD pipelines, containerization and cloud-native deployments on Kubernetes, OpenShift and
-            Azure.
+            6+ years of CI/CD pipelines, containerized Java services and Kubernetes workloads on OpenShift and
+            Azure (AKS).
           </p>
           <div className="hero-ctas">
             <a href="#work" onClick={go("work")} className="btn btn-primary">

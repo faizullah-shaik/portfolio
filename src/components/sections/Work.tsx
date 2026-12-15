@@ -56,6 +56,54 @@ function MessagingUI() {
   );
 }
 
+function ReleaseUI() {
+  const rows = [
+    ["UAT", "auth-hub · helm upgrade", "Deployed"],
+    ["PTE", "auth-hub · helm upgrade", "Deployed"],
+    ["Prod", "auth-hub · helm upgrade", "Deployed"],
+    ["DR", "auth-hub · helm upgrade", "Queued"],
+  ];
+  return (
+    <div className="mui">
+      <div className="mui-bar">
+        <span />
+        <span />
+        <span />
+        <b>release · auth hub</b>
+      </div>
+      <div className="mig">
+        {["OpenShift", "AKS"].map((c, n) => (
+          <div key={c} className="mig-box is-new">
+            <small>Cluster</small>
+            <b>{c}</b>
+            <div className="mig-pods">
+              {Array.from({ length: 6 }).map((_, i) => (
+                <i key={i} style={{ ["--i" as string]: i + n * 6 }} />
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+      <ul className="mui-rows">
+        {rows.map(([env, msg, st], i) => (
+          <li key={i} style={{ ["--i" as string]: i }}>
+            <span className="mui-ch">{env}</span>
+            <span className="mui-msg">{msg}</span>
+            <span className={`mui-st ${st === "Queued" ? "is-q" : ""}`}>{st}</span>
+          </li>
+        ))}
+      </ul>
+      <div className="mui-pipe">
+        {["Jenkins", "Artifactory", "Helm", "Splunk"].map((s, i) => (
+          <span key={s} style={{ ["--i" as string]: i }}>
+            {s}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function MigrationUI() {
   return (
     <div className="mui">
@@ -159,7 +207,7 @@ function Panel({ p, open, onOpen }: { p: Project; open: boolean; onOpen: () => v
         </div>
         <div className="wk-visual">
           <span className="wk-label">Illustrative UI</span>
-          {p.ui === "messaging" ? <MessagingUI /> : <MigrationUI />}
+          {p.ui === "release" ? <ReleaseUI /> : p.ui === "messaging" ? <MessagingUI /> : <MigrationUI />}
         </div>
       </div>
     </article>

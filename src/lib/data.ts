@@ -14,7 +14,7 @@ export type Profile = {
   location: string;
   resumeSummary: string;
   extraLine: string;
-  github: string | null; // not on the résumé yet
+  github: string | null; // portfolio source repo
   linkedin: string;
   resume: string | null; // null when the host cannot serve the PDF
   workEligibility: string;
@@ -24,19 +24,19 @@ export const PROFILE: Profile = {
   name: "Faiz",
   fullName: "Faizullah Shaik",
   initials: "FS",
-  role: "DevOps Consultant",
+  role: "Senior DevOps Consultant",
   email: "faizullahshaik@gmail.com",
   phone: null,
   phoneHref: null,
-  location: "Toronto, ON",
+  location: "Guelph, ON",
   resumeSummary:
-    "Experienced DevOps Consultant with 5+ years of hands-on experience in implementing CI/CD pipelines, containerization, and cloud-native deployments. Proficient in Java, Helm, Azure DevOps, OpenShift, Docker, Jenkins, and Artifactory. Skilled in orchestrating scalable solutions using Kubernetes and OpenShift, with deep expertise in automation, infrastructure as code, and cloud platforms.",
+    "Senior DevOps Consultant with 7+ years of IT experience, including 6+ years in DevOps and cloud platforms at CIBC and BlackBerry. Builds and runs CI/CD pipelines, containerized Java services and Kubernetes workloads on OpenShift and Azure (AKS) for large-scale banking applications.",
   extraLine:
-    "Implemented and managed CI/CD pipelines using Jenkins, Git, and Azure DevOps, resulting in a 50% reduction in deployment time.",
-  github: "https://github.com/faizullah-shaik",
+    "Cut deployment time by 50% with Jenkins and Azure DevOps pipelines and led migrations from OpenShift 3.11 to 4.10 and from on-premises to Microsoft Azure. Microsoft Certified Azure Developer (AZ-204) who uses GitHub Copilot to write Helm charts, and is building toward MLOps and AI engineering.",
+  github: "https://github.com/faizullah-shaik/portfolio",
   linkedin: "https://www.linkedin.com/in/faizullah-shaik-990b75b8/",
   resume: process.env.NEXT_PUBLIC_NO_RESUME ? null : "Faizullah_Shaik_Resume.pdf",
-  workEligibility: "Canadian Permanent Resident",
+  workEligibility: "Canadian Citizen",
 };
 
 export const NAV = [
@@ -48,7 +48,7 @@ export const NAV = [
   { id: "contact", label: "Contact" },
 ] as const;
 
-export type Family = "Languages" | "Containers" | "CI/CD" | "Cloud & OS" | "Observability" | "Practices";
+export type Family = "Languages" | "Containers" | "CI/CD" | "Cloud & OS" | "Observability" | "Data & AI" | "Practices";
 
 export type Skill = {
   name: string;
@@ -57,7 +57,7 @@ export type Skill = {
   logo: string; // key into TechLogo BRAND or CONCEPT map
 };
 
-export const FAMILIES: Family[] = ["Languages", "Containers", "CI/CD", "Cloud & OS", "Observability", "Practices"];
+export const FAMILIES: Family[] = ["Languages", "Containers", "CI/CD", "Cloud & OS", "Observability", "Data & AI", "Practices"];
 
 export const SKILL_GROUPS: { family: Family; skills: Skill[] }[] = [
   {
@@ -67,6 +67,7 @@ export const SKILL_GROUPS: { family: Family; skills: Skill[] }[] = [
       { name: "Python", symbol: "Py", family: "Languages", logo: "python" },
       { name: "Bash", symbol: "Ba", family: "Languages", logo: "bash" },
       { name: "PowerShell", symbol: "Ps", family: "Languages", logo: "powershell" },
+      { name: "SQL", symbol: "Sq", family: "Languages", logo: "database" },
     ],
   },
   {
@@ -75,7 +76,9 @@ export const SKILL_GROUPS: { family: Family; skills: Skill[] }[] = [
       { name: "Docker", symbol: "Do", family: "Containers", logo: "docker" },
       { name: "Kubernetes", symbol: "K8", family: "Containers", logo: "kubernetes" },
       { name: "OpenShift", symbol: "Os", family: "Containers", logo: "openshift" },
+      { name: "Azure Kubernetes Service (AKS)", symbol: "Ak", family: "Containers", logo: "kubernetes" },
       { name: "Helm", symbol: "He", family: "Containers", logo: "helm" },
+      { name: "Service mesh", symbol: "Sm", family: "Containers", logo: "mesh" },
     ],
   },
   {
@@ -83,6 +86,7 @@ export const SKILL_GROUPS: { family: Family; skills: Skill[] }[] = [
     skills: [
       { name: "Jenkins", symbol: "Je", family: "CI/CD", logo: "jenkins" },
       { name: "Azure DevOps", symbol: "Ad", family: "CI/CD", logo: "azuredevops" },
+      { name: "UrbanCode Deploy", symbol: "Ud", family: "CI/CD", logo: "cicd" },
       { name: "Git", symbol: "Gi", family: "CI/CD", logo: "git" },
       { name: "Artifactory", symbol: "Ar", family: "CI/CD", logo: "artifactory" },
     ],
@@ -91,7 +95,7 @@ export const SKILL_GROUPS: { family: Family; skills: Skill[] }[] = [
     family: "Cloud & OS",
     skills: [
       { name: "Microsoft Azure", symbol: "Az", family: "Cloud & OS", logo: "azure" },
-      { name: "Linux", symbol: "Li", family: "Cloud & OS", logo: "linux" },
+      { name: "Linux (Ubuntu, CentOS)", symbol: "Li", family: "Cloud & OS", logo: "linux" },
     ],
   },
   {
@@ -102,12 +106,17 @@ export const SKILL_GROUPS: { family: Family; skills: Skill[] }[] = [
     ],
   },
   {
+    family: "Data & AI",
+    skills: [
+      { name: "Apache Cassandra", symbol: "Ca", family: "Data & AI", logo: "database" },
+      { name: "GitHub Copilot", symbol: "Gc", family: "Data & AI", logo: "copilot" },
+    ],
+  },
+  {
     family: "Practices",
     skills: [
-      { name: "CI/CD", symbol: "Ci", family: "Practices", logo: "cicd" },
-      { name: "Containerization", symbol: "Ct", family: "Practices", logo: "container" },
-      { name: "Cloud-native", symbol: "Cn", family: "Practices", logo: "cloud" },
       { name: "Infrastructure as Code", symbol: "Ic", family: "Practices", logo: "iac" },
+      { name: "Release management", symbol: "Rm", family: "Practices", logo: "release" },
       { name: "Automation", symbol: "Au", family: "Practices", logo: "automation" },
       { name: "Agile", symbol: "Ag", family: "Practices", logo: "agile" },
     ],
@@ -123,55 +132,81 @@ export type Project = {
   features: string[];
   tech: { name: string; logo: string }[];
   github: string | null;
-  ui: "messaging" | "migration";
+  ui: "release" | "messaging" | "migration";
 };
 
 export const PROJECTS: Project[] = [
   {
-    id: "messaging",
+    id: "auth",
     index: "01",
-    title: "Centralized Messaging Platform",
+    title: "Client Authentication Hub",
     kicker: "CIBC · DevOps",
     description:
-      "CIBC centralized messaging application to send email alerts, SMS, and notifications to the end user.",
+      "DevOps for the Client Authentication Hub, CIBC's client authentication application for banking services.",
     features: [
-      "Scalable, containerized applications designed and deployed on OpenShift using Helm charts",
-      "Reusable Helm templates for Java-based services with tailored configurations for each environment",
-      "CI/CD pipelines with Jenkins, Git, and Azure DevOps: 50% reduction in deployment time",
-      "Automation tools in Bash, Python, and PowerShell",
+      "CI/CD pipelines in Jenkins and Azure DevOps, with artifact management in Artifactory",
+      "Workloads on OpenShift and AKS using reusable Helm charts with per-environment configuration",
+      "Releases driven through UAT, PTE, Production and DR",
+      "Observability with Splunk and Grafana; service mesh for service-to-service traffic",
+    ],
+    tech: [
+      { name: "OpenShift", logo: "openshift" },
+      { name: "AKS", logo: "kubernetes" },
+      { name: "Helm", logo: "helm" },
+      { name: "Jenkins", logo: "jenkins" },
+      { name: "Azure DevOps", logo: "azuredevops" },
+      { name: "Artifactory", logo: "artifactory" },
+      { name: "Splunk", logo: "splunk" },
+      { name: "Grafana", logo: "grafana" },
+      { name: "GitHub Copilot", logo: "copilot" },
+    ],
+    github: null,
+    ui: "release",
+  },
+  {
+    id: "messaging",
+    index: "02",
+    title: "Centralized Messaging Platform",
+    kicker: "CIBC · Application Operations",
+    description:
+      "CIBC's centralized messaging platform, which sends email, SMS and push alerts to clients.",
+    features: [
+      "Built and deployed containerized Java services on OpenShift",
+      "Defined the CI/CD roadmap and built automated pipelines with Jenkins and UrbanCode Deploy",
+      "Reusable Helm templates for Java-based services, tailored for each environment",
+      "CI/CD pipelines with Jenkins, Git and Azure DevOps: 50% reduction in deployment time",
     ],
     tech: [
       { name: "OpenShift", logo: "openshift" },
       { name: "Helm", logo: "helm" },
       { name: "Java", logo: "java" },
-      { name: "Azure DevOps", logo: "azuredevops" },
       { name: "Jenkins", logo: "jenkins" },
+      { name: "UrbanCode Deploy", logo: "cicd" },
+      { name: "Azure DevOps", logo: "azuredevops" },
+      { name: "Git", logo: "git" },
       { name: "Docker", logo: "docker" },
-      { name: "Artifactory", logo: "artifactory" },
-      { name: "Splunk", logo: "splunk" },
-      { name: "Grafana", logo: "grafana" },
     ],
     github: null,
     ui: "messaging",
   },
   {
     id: "migration",
-    index: "02",
+    index: "03",
     title: "OpenShift 3.11 → 4.10 & Azure Migration",
     kicker: "CIBC · Platform",
     description:
-      "Migration of applications from OpenShift 3.11 to OpenShift 4.10, cloud, and on-premises environments.",
+      "Migrated applications from OpenShift 3.11 to 4.10 and from on-premises OpenShift to Microsoft Azure.",
     features: [
-      "Migrated applications from on-premises OpenShift to Microsoft Azure",
       "Moved workloads from OpenShift 3.11 to OpenShift 4.10",
-      "Covered cloud and on-premises environments",
-      "Deployments driven by Helm and Azure DevOps",
+      "Migrated applications from on-premises OpenShift to Microsoft Azure",
+      "Documented and coached application deployments across UAT, PTE, Production and DR",
+      "Deployments driven by Helm and CI/CD pipelines",
     ],
     tech: [
       { name: "OpenShift", logo: "openshift" },
       { name: "Microsoft Azure", logo: "azure" },
       { name: "Helm", logo: "helm" },
-      { name: "Azure DevOps", logo: "azuredevops" },
+      { name: "Jenkins", logo: "jenkins" },
       { name: "Linux", logo: "linux" },
     ],
     github: null,
@@ -179,7 +214,7 @@ export const PROJECTS: Project[] = [
   },
 ];
 
-export const CERTIFICATIONS = [{ title: "Microsoft Azure Developer (AZ-204)", issuer: "Microsoft" }];
+export const CERTIFICATIONS = [{ title: "Microsoft Certified: Azure Developer Associate (AZ-204)", issuer: "Microsoft" }];
 
 export type Stop = {
   when: string;
@@ -201,7 +236,7 @@ export const EDUCATION: Stop[] = [
   {
     when: "Degree",
     title: "Master of Applied Computing",
-    place: "University of Windsor, Windsor, Ontario",
+    place: "University of Windsor, Windsor, ON",
     detail: "",
     kind: "education",
   },
@@ -209,19 +244,51 @@ export const EDUCATION: Stop[] = [
 
 export const EXPERIENCE: Stop[] = [
   {
-    when: "Sep 2019 – Apr 2020",
-    title: "Service Specialist (DevOps Engineer)",
-    place: "BlackBerry Limited · Waterloo, ON",
+    when: "Sep 2017 – Feb 2018",
+    title: "Analyst",
+    place: "FNF India · Bangalore, India",
     detail:
-      "Used Azure DevOps for application deployment, worked in an Agile team (daily scrums, requirements gathering), documented every delivered solution and resolved issues to improve operations.",
+      "Automated a manual process with stored procedures, cutting effort and time by 80%, and built database features, dashboards and management reports.",
     kind: "work",
   },
   {
-    when: "May 2021 – Current",
-    title: "DevOps Consultant",
+    when: "Mar 2018 – Aug 2018",
+    title: "Associate Software Engineer",
+    place: "Accenture · Bangalore, India",
+    detail:
+      "Optimized application code, ran unit and manual testing, and wrote specifications and user training manuals.",
+    kind: "work",
+  },
+  {
+    when: "Sep 2019 – Apr 2020",
+    title: "Service Engineering Specialist",
+    place: "BlackBerry · Waterloo, ON",
+    detail:
+      "Designed, deployed and supported highly available, multi-data-centre Cassandra clusters, built Ubuntu and CentOS VMs, and deployed applications with Azure DevOps in an Agile team.",
+    kind: "work",
+  },
+  {
+    when: "May 2021 – Aug 2022",
+    title: "Senior Application Developer — DevOps Engineer",
     place: "CIBC · Toronto, ON",
     detail:
-      "Deploys containerized Java services on OpenShift with Helm, migrated applications from OpenShift 3.11 to 4.10 and to Microsoft Azure, and cut deployment time by 50% with Jenkins, Git and Azure DevOps pipelines.",
+      "Implemented CI/CD pipelines with Jenkins, Git and Azure DevOps, cutting deployment time by 50%, developed reusable Helm templates for Java services, and built automation in Bash, Python and PowerShell.",
+    kind: "work",
+  },
+  {
+    when: "Aug 2022 – Oct 2026",
+    title: "Consultant, Application Operations",
+    place: "CIBC · Toronto, ON",
+    detail:
+      "Migrated applications from OpenShift 3.11 to 4.10 and to Microsoft Azure, built containerized Java services for the centralized messaging platform, and defined the CI/CD roadmap with Jenkins and UrbanCode Deploy.",
+    kind: "work",
+  },
+  {
+    when: "Oct 2026 – Present",
+    title: "Senior Consultant, DevOps",
+    place: "CIBC · Toronto, ON",
+    detail:
+      "Delivers DevOps for the Client Authentication Hub: Jenkins and Azure DevOps pipelines, OpenShift and AKS workloads with Helm, releases through UAT, PTE, Production and DR, and observability with Splunk and Grafana.",
     kind: "work",
   },
 ];
@@ -249,11 +316,11 @@ export const ACHIEVEMENTS: Achievement[] = [
     tint: "#D33833",
   },
   {
-    value: 5,
+    value: 6,
     suffix: "+",
-    label: "Years hands-on",
-    caption: "DevOps experience",
-    detail: "CI/CD, containerization, cloud-native",
+    label: "Years in DevOps",
+    caption: "7+ years in IT",
+    detail: "DevOps and cloud platforms at CIBC and BlackBerry",
     logo: "kubernetes",
     tint: "#326CE5",
   },
@@ -262,7 +329,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     prefix: "AZ-",
     label: "Microsoft certified",
     caption: "Azure Developer",
-    detail: "Microsoft Azure Developer (AZ-204)",
+    detail: "Azure Developer Associate (AZ-204)",
     logo: "azure",
     tint: "#0078D4",
   },
@@ -272,7 +339,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     prefix: "v",
     label: "OpenShift upgrade",
     caption: "3.11 → 4.10",
-    detail: "Applications migrated across cloud and on-prem",
+    detail: "Plus on-premises to Microsoft Azure",
     logo: "openshift",
     tint: "#EE0000",
   },

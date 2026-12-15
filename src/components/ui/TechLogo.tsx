@@ -21,6 +21,40 @@ const BRAND: Record<string, { file: string; label: string; tint: string }> = {
 };
 
 const CONCEPT: Record<string, React.ReactNode> = {
+  database: (
+    <>
+      <ellipse cx="24" cy="12" rx="14" ry="5" />
+      <path d="M10 12v24c0 2.8 6.3 5 14 5s14-2.2 14-5V12" />
+      <path d="M10 24c0 2.8 6.3 5 14 5s14-2.2 14-5" />
+    </>
+  ),
+  mesh: (
+    <>
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="36" cy="12" r="4" />
+      <circle cx="12" cy="36" r="4" />
+      <circle cx="36" cy="36" r="4" />
+      <circle cx="24" cy="24" r="4" />
+      <path d="M16 12h16M12 16v16M36 16v16M16 36h16M15 15l6 6M33 15l-6 6M15 33l6-6M33 33l-6-6" />
+    </>
+  ),
+  copilot: (
+    <>
+      <rect x="9" y="14" width="30" height="22" rx="8" />
+      <circle cx="18" cy="25" r="2.5" />
+      <circle cx="30" cy="25" r="2.5" />
+      <path d="M24 14V8M20 8h8" />
+    </>
+  ),
+  release: (
+    <>
+      <circle cx="9" cy="24" r="3.5" />
+      <circle cx="19" cy="24" r="3.5" />
+      <circle cx="29" cy="24" r="3.5" />
+      <circle cx="39" cy="24" r="3.5" />
+      <path d="M12.5 24h3M22.5 24h3M32.5 24h3" />
+    </>
+  ),
   cicd: (
     <>
       <path d="M8 24a8 8 0 1 1 8 8h-4" />

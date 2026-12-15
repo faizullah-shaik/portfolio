@@ -34,17 +34,21 @@ When you deploy elsewhere, set `NEXT_PUBLIC_SITE_URL` (for example `https://faiz
 | — | Hero | The 3D character walks in once, waves, then the talking part loops, blended into the page. On phones it starts muted and the voice turns on with the first tap; on desktop it plays with sound when the browser allows. Pauses when you scroll away. Play/pause sound button. |
 | 01 | About | Résumé summary, buttons, and a swinging lanyard ID card that flips (hover, tap, Enter/Space). Quick facts on the right. |
 | 02 | Skills | "Periodic table" of every skill on the résumé, family filters, inspector with the real logo. |
-| 03 | Work | Accordion gallery of the two CIBC projects with illustrative (not real) mini UIs. |
-| 04 | Certifications | Ink-flood list (AZ-204). |
-| 05 | Experience | Scroll-drawn timeline: education then roles, ending with "Next: Your team?". |
-| 06 | Achievements | Pinned horizontal gallery with count-up numbers taken from the résumé. |
-| 07 | Contact | Hopping headline, copyable email, LinkedIn, résumé, spinning "say hello" badge. |
+| 03 | Work | Accordion of the CIBC projects as case studies (challenge, approach, result, headline numbers) with illustrative (not real) mini UIs. |
+| 04 | Lab | Personal AI/ML and automation projects (`LAB` in `data.ts`), plus "Learning now". |
+| 05 | Certifications | Ink-flood list (AZ-204). |
+| 06 | Experience | Scroll-drawn timeline: education then roles, ending with "Next: Your team?". |
+| 07 | Achievements | Pinned horizontal gallery with count-up numbers taken from the résumé. |
+| 08 | Contact | Hopping headline, copyable email, LinkedIn, résumé, spinning "say hello" badge. Footer shows the CI run, commit and Lighthouse scores from `build.json`. |
 
 ## Extras
 
 - **Terminal mode**: the `>_` button (or the `` ` `` key, or Ctrl/Cmd+K) opens a kubectl-flavoured shell over the résumé (`help`, `kubectl get pods -n career`, `helm list`, `git log`, `sudo hire faiz`…). Code: `src/components/Terminal.tsx`.
 - **Machine-readable profile**, all generated from `src/lib/data.ts` at build time: `/resume.json` (JSON Resume), `/llms.txt` (for AI assistants), `/robots.txt`, `/sitemap.xml`, plus Person/ProfilePage JSON-LD in the page head.
 - The canonical address defaults to `https://faizullah-shaik.github.io`; set `NEXT_PUBLIC_SITE_URL` to change it (for example after adding a custom domain).
+
+- **Ask my résumé**: an AI chat backed by the Worker in `chat/` (Claude, grounded on `/llms.txt`). Hidden unless the site is built with `NEXT_PUBLIC_CHAT_URL`; setup in `chat/README.md`.
+- **CI** (`.github/workflows/ci.yml`): typecheck, static export, Lighthouse budgets (`scripts/build-stamp.mjs --assert`) and a Worker bundle check on every PR.
 
 ## Colours
 

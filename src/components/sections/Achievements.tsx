@@ -108,7 +108,7 @@ export default function Achievements() {
       <div className="ac-pin">
         <div className="wrap ac-head">
           <div>
-            <p className="tag rv">06 — Achievements</p>
+            <p className="tag rv">07 — Achievements</p>
             <h2 id="ac-title" className="h-sec">
               <span className="rv-mask">
                 <span>

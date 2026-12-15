@@ -1,0 +1,16 @@
+{
+  // "Ask my résumé" API: a Cloudflare Worker that answers questions about Faiz using Claude.
+  // Deploy: see chat/README.md.
+  "name": "faiz-resume-chat",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "vars": {
+    // Where the résumé text comes from (generated from src/lib/data.ts at site build time).
+    "PROFILE_URL": "https://faizullah-shaik.github.io/llms.txt",
+    // Comma-separated origins allowed to call this Worker from a browser.
+    "ALLOWED_ORIGINS": "https://faizullah-shaik.github.io,https://faiz-portfolio.faizullah-shaik-portfolio.workers.dev,http://localhost:3000"
+  },
+  // 8 questions per minute per visitor IP (Workers Rate Limiting binding).
+  "ratelimits": [{ "name": "LIMITER", "namespace_id": "1001", "simple": { "limit": 8, "period": 60 } }],
+  "observability": { "enabled": true }
+}

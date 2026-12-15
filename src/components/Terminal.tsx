@@ -9,6 +9,8 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import {
   ACHIEVEMENTS,
   CERTIFICATIONS,
+  CHAT_URL,
+  LAB,
   EDUCATION,
   EXPERIENCE,
   NAV,
@@ -17,6 +19,7 @@ import {
   SKILL_GROUPS,
 } from "@/lib/data";
 import { lockScroll, scrollToTarget } from "@/lib/scroll";
+import { askResume } from "./ChatAssistant";
 
 const HOST = "faiz@career-prod";
 const GITHUB = "https://github.com/faizullah-shaik";
@@ -35,6 +38,8 @@ const COMMANDS: Record<string, string> = {
   "cat achievements.txt": "numbers worth knowing",
   "cat certs.txt": "certifications",
   "ls projects/": "what I've shipped",
+  "ls lab/": "AI and side projects",
+  ...(CHAT_URL ? { "ask <question>": "ask the AI résumé assistant anything" } : {}),
   "cd <section>": "jump to a section (about, skills, work, experience, achievements, contact)",
   "open <linkedin|github|resume|email>": "open a link",
   "sudo hire faiz": "you know you want to",
@@ -70,6 +75,17 @@ function table(rows: string[][]): ReactNode {
 }
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+function AskOutput({ q }: { q: string }) {
+  const [text, setText] = useState<string | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  useEffect(() => {
+    askResume([{ role: "user", content: q }]).then(setText, (e: Error) => setErr(e.message));
+  }, [q]);
+  if (err) return <p className="term-dim">ask: {err}</p>;
+  if (text === null) return <p className="term-dim">querying model… ▍</p>;
+  return <p>{text}</p>;
+}
 
 function run(raw: string, close: () => void): ReactNode | "clear" {
   const cmd = raw.trim().replace(/\s+/g, " ");
@@ -165,6 +181,25 @@ function run(raw: string, close: () => void): ReactNode | "clear" {
               {a.suffix ?? ""}
             </b>{" "}
             {a.label}, {a.caption.toLowerCase()}. <span className="term-dim">{a.detail}</span>
+          </p>
+        ))}
+      </div>
+    );
+  }
+  if (lc.startsWith("ask")) {
+    const q = cmd.slice(3).trim().replace(/^["']|["']$/g, "");
+    if (!CHAT_URL) return <p>ask: the AI assistant is not deployed on this build yet.</p>;
+    if (!q) return <p>usage: ask &lt;question&gt;, for example: ask has he used AKS?</p>;
+    return <AskOutput q={q} />;
+  }
+  if (lc.startsWith("ls lab") || lc === "lab") {
+    return (
+      <div>
+        {LAB.map((p) => (
+          <p key={p.id}>
+            <b>{slug(p.title)}/</b> <span className="term-dim">{p.stack.join(" · ")}</span>
+            <br />
+            {p.description}
           </p>
         ))}
       </div>

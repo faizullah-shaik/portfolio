@@ -6,7 +6,7 @@ export default function Certifications() {
     <section id="certifications" className="section certs" aria-labelledby="certs-title">
       <div className="wrap certs-grid">
         <div className="certs-head">
-          <p className="tag rv">04 — Certifications</p>
+          <p className="tag rv">05 — Certifications</p>
           <h2 id="certs-title" className="h-sec">
             <span className="rv-mask">
               <span>

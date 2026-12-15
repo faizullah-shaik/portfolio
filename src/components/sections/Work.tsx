@@ -185,12 +185,26 @@ function Panel({ p, open, onOpen }: { p: Project; open: boolean; onOpen: () => v
           <h3 id={`wk-${p.id}`} className="wk-title">
             {p.title}
           </h3>
+          {p.metrics.length > 0 && (
+            <dl className="wk-metrics">
+              {p.metrics.map((m) => (
+                <div key={m.label}>
+                  <dt>{m.label}</dt>
+                  <dd>{m.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          <p className="wk-step">Challenge</p>
           <p className="wk-desc">{p.description}</p>
+          <p className="wk-step">Approach</p>
           <ul className="wk-feats">
             {p.features.map((f) => (
               <li key={f}>{f}</li>
             ))}
           </ul>
+          <p className="wk-step">Result</p>
+          <p className="wk-outcome">{p.outcome}</p>
           <ul className="wk-tech" aria-label="Tech stack">
             {p.tech.map((t) => (
               <li key={t.name} className="chip">
@@ -228,7 +242,7 @@ export default function Work() {
       </div>
 
       <style>{`
-        .wk-gallery{display:flex;gap:12px;margin-top:48px;height:min(78svh,600px)}
+        .wk-gallery{display:flex;gap:12px;margin-top:48px;height:min(84svh,700px)}
         .wk-panel{position:relative;flex:1;min-width:0;background:#fff;border-radius:28px;box-shadow:var(--hairline);overflow:hidden;transition:flex 1s var(--ease),box-shadow .6s var(--ease);cursor:pointer}
         .wk-panel.is-open{flex:8;cursor:default;box-shadow:var(--hairline),var(--shadow-soft)}
         .wk-spine{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:26px 0;transition:opacity .4s var(--ease);width:100%}
@@ -243,8 +257,14 @@ export default function Work() {
         .wk-kicker{font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;color:var(--mute);text-transform:uppercase}
         .wk-kicker span{color:var(--ink)}
         .wk-title{margin-top:10px;font-size:clamp(26px,2.8vw,40px);font-weight:700;letter-spacing:-.045em;line-height:1.02}
-        .wk-desc{margin-top:14px;color:var(--ink-2);font-size:15.5px}
-        .wk-feats{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:13.5px;color:var(--ink-2);line-height:1.4}
+        .wk-desc{margin-top:4px;color:var(--ink-2);font-size:15px}
+        .wk-step{margin-top:16px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--olive)}
+        .wk-outcome{margin-top:4px;font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1.4;padding-left:12px;border-left:2px solid var(--olive)}
+        .wk-metrics{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}
+        .wk-metrics div{background:var(--paper);border-radius:12px;padding:8px 12px;min-width:0}
+        .wk-metrics dt{font-family:var(--font-mono);font-size:10px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+        .wk-metrics dd{margin:2px 0 0;font-weight:700;font-size:18px;letter-spacing:-.03em}
+        .wk-feats{list-style:none;padding:0;margin:6px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:13.5px;color:var(--ink-2);line-height:1.4}
         .wk-feats li{padding-left:14px;position:relative}
         .wk-feats li::before{content:"";position:absolute;left:0;top:7px;width:6px;height:6px;border-radius:50%;background:var(--ink)}
         .wk-tech{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:6px}

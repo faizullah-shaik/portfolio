@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  site:
+    name: Build, typecheck and Lighthouse budget
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npm run export:cf
+      - name: Lighthouse (mobile) with budgets
+        run: node scripts/build-stamp.mjs --assert
+      - name: Check generated endpoints
+        run: |
+          test -s out/llms.txt
+          node -e 'JSON.parse(require("fs").readFileSync("out/resume.json","utf8"))'
+          grep -q 'application/ld+json' out/index.html
+
+  chat-worker:
+    name: Chat Worker typecheck and bundle
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: chat
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npx wrangler deploy --dry-run --outdir dist

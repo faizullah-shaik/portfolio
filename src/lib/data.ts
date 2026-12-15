@@ -257,16 +257,6 @@ export type LabProject = {
  */
 export const LAB: LabProject[] = [
   {
-    id: "ask",
-    title: "Ask my résumé",
-    status: "Live",
-    description:
-      "An AI assistant on this site that answers questions about my experience. A Cloudflare Worker calls Claude, grounded only on my résumé data, with rate limiting and a spend cap.",
-    stack: ["Claude API", "Cloudflare Workers", "TypeScript", "Prompt grounding"],
-    repo: "https://github.com/faizullah-shaik/portfolio/tree/main/chat",
-    demo: "chat",
-  },
-  {
     id: "bills",
     title: "Utility Bill Notifier",
     status: "Personal project",
@@ -285,6 +275,22 @@ export const LAB: LabProject[] = [
     demo: null,
   },
 ];
+
+/**
+ * The "Ask my résumé" card (chat/ Worker) is off: it needs a paid Claude API key.
+ * To bring it back, add this entry to LAB and build with NEXT_PUBLIC_CHAT_URL set:
+ *
+ *   {
+ *     id: "ask",
+ *     title: "Ask my résumé",
+ *     status: "Live",
+ *     description:
+ *       "An AI assistant on this site that answers questions about my experience. A Cloudflare Worker calls Claude, grounded only on my résumé data, with rate limiting and a spend cap.",
+ *     stack: ["Claude API", "Cloudflare Workers", "TypeScript", "Prompt grounding"],
+ *     repo: "https://github.com/faizullah-shaik/portfolio/tree/main/chat",
+ *     demo: "chat",
+ *   },
+ */
 
 /** What Faiz is learning now, shown under the Lab. */
 export const LEARNING = ["MLOps on Kubernetes", "LLM apps and evals", "scikit-learn", "Model serving on AKS"];

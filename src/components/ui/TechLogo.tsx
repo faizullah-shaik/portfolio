@@ -15,7 +15,7 @@ const BRAND: Record<string, { file: string; label: string; tint: string }> = {
   git: { file: "git.svg", label: "Git", tint: "#F05032" },
   artifactory: { file: "artifactory.svg", label: "JFrog Artifactory", tint: "#40BE46" },
   azure: { file: "azure.svg", label: "Microsoft Azure", tint: "#0078D4" },
-  linux: { file: "linux.svg", label: "Linux", tint: "#FCC624" },
+  linux: { file: "linux.webp", label: "Linux", tint: "#FCC624" },
   splunk: { file: "splunk.svg", label: "Splunk", tint: "#65A637" },
   grafana: { file: "grafana.svg", label: "Grafana", tint: "#F46800" },
 };

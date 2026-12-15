@@ -40,6 +40,12 @@ When you deploy elsewhere, set `NEXT_PUBLIC_SITE_URL` (for example `https://faiz
 | 06 | Achievements | Pinned horizontal gallery with count-up numbers taken from the résumé. |
 | 07 | Contact | Hopping headline, copyable email, LinkedIn, résumé, spinning "say hello" badge. |
 
+## Extras
+
+- **Terminal mode**: the `>_` button (or the `` ` `` key, or Ctrl/Cmd+K) opens a kubectl-flavoured shell over the résumé (`help`, `kubectl get pods -n career`, `helm list`, `git log`, `sudo hire faiz`…). Code: `src/components/Terminal.tsx`.
+- **Machine-readable profile**, all generated from `src/lib/data.ts` at build time: `/resume.json` (JSON Resume), `/llms.txt` (for AI assistants), `/robots.txt`, `/sitemap.xml`, plus Person/ProfilePage JSON-LD in the page head.
+- The canonical address defaults to `https://faizullah-shaik.github.io`; set `NEXT_PUBLIC_SITE_URL` to change it (for example after adding a custom domain).
+
 ## Colours
 
 Linen and olive. All colours are tokens at the top of `src/app/globals.css`: `--paper` (page), `--card`, `--ink` (text),

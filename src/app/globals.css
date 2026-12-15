@@ -5,7 +5,7 @@
   --color-card: #f7f3ea;
   --color-ink: #1e2316;
   --color-ink-2: #3a4030;
-  --color-mute: #857c64;
+  --color-mute: #6e6651;
   --color-faint: #b3aa92;
   --color-soft: #e2d9c5;
   --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
@@ -18,7 +18,7 @@
   --card: #f7f3ea;
   --ink: #1e2316;
   --ink-2: #3a4030;
-  --mute: #857c64;
+  --mute: #6e6651; /* 4.6:1 on paper, 5.7:1 on white (WCAG AA) */
   --faint: #b3aa92;
   --line: rgba(30, 35, 22, 0.1);
   --soft: #e2d9c5;

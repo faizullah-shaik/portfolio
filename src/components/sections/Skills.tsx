@@ -109,7 +109,7 @@ export default function Skills() {
         .sk-num{font-family:var(--font-mono);font-size:10px;color:var(--mute)}
         .sk-sym{font-size:clamp(20px,2.2vw,32px);font-weight:700;letter-spacing:-.04em;line-height:1;margin-top:auto}
         .sk-name{font-size:11.5px;font-weight:500;margin-top:6px;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-        .sk-fam{font-family:var(--font-mono);font-size:9px;color:var(--faint);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        .sk-fam{font-family:var(--font-mono);font-size:9px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
         .sk-insp{position:sticky;top:96px}
         .sk-insp-card{padding:26px;min-height:420px;display:flex;flex-direction:column}
         .sk-logo{position:relative;width:150px;height:150px;margin:6px auto 22px;display:grid;place-items:center;animation:pop .7s var(--ease) both;color:var(--ink)}
@@ -118,7 +118,7 @@ export default function Skills() {
         @keyframes pop{0%{transform:scale(.6) rotate(-8deg);opacity:0}60%{transform:scale(1.06)}100%{transform:none;opacity:1}}
         .sk-insp-fam{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
         .sk-insp-name{font-size:30px;font-weight:700;letter-spacing:-.04em;line-height:1.05;margin-top:6px}
-        .sk-insp-label{margin-top:18px;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+        .sk-insp-label{margin-top:18px;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
         .sk-insp-list{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:6px;font-size:14.5px}
         .sk-insp-list li::before{content:"→ ";color:var(--mute)}
         .sk-insp-none{margin-top:8px;font-size:14.5px;color:var(--ink-2)}

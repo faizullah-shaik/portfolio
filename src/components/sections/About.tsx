@@ -229,7 +229,7 @@ export default function About() {
         @keyframes strap{to{transform:translate(-50%,-50%)}}
         .lan-clip{width:22px;height:26px;margin-top:-2px;border-radius:4px 4px 8px 8px;background:linear-gradient(90deg,#9a9a9a,#e6e6e6 45%,#8c8c8c);box-shadow:0 2px 4px rgba(0,0,0,.25);display:grid;place-items:end center;padding-bottom:4px}
         .lan-clip span{width:8px;height:8px;border-radius:50%;background:#555;box-shadow:inset 0 1px 1px rgba(0,0,0,.5)}
-        .lan-hint{margin-top:18px;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:var(--faint);text-transform:uppercase}
+        .lan-hint{margin-top:18px;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:var(--mute);text-transform:uppercase}
 
         .idc{width:300px;height:404px;margin-top:-6px;perspective:1200px;cursor:pointer;border-radius:22px}
         .idc-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 1s var(--ease)}

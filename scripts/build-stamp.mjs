@@ -42,18 +42,27 @@ const stamp = {
 writeFileSync(join(OUT, "build.json"), JSON.stringify(stamp, null, 2));
 
 await waitForServer();
-const report = join(mkdtempSync(join(tmpdir(), "lh-")), "report.json");
-execFileSync(
-  "npx",
-  ["--yes", "lighthouse@12", `http://localhost:${PORT}/`, "--quiet", "--output=json", `--output-path=${report}`,
-   "--chrome-flags=--headless=new --no-sandbox"],
-  { stdio: "inherit" },
-);
+// Lighthouse's simulated mobile throttling is noisy on shared CI runners, so take the median of RUNS runs.
+const RUNS = Number(process.env.LH_RUNS ?? 3);
+const dir = mkdtempSync(join(tmpdir(), "lh-"));
+const results = [];
+for (let i = 0; i < RUNS; i++) {
+  const report = join(dir, `report-${i}.json`);
+  execFileSync(
+    "npx",
+    ["--yes", "lighthouse@12", `http://localhost:${PORT}/`, "--quiet", "--output=json", `--output-path=${report}`,
+     "--chrome-flags=--headless=new --no-sandbox"],
+    { stdio: "inherit" },
+  );
+  const lhr = JSON.parse(readFileSync(report, "utf8"));
+  results.push(Object.fromEntries(Object.values(lhr.categories).map((c) => [c.id, Math.round(c.score * 100)])));
+}
 stop();
 
-const lhr = JSON.parse(readFileSync(report, "utf8"));
-const lighthouse = Object.fromEntries(Object.values(lhr.categories).map((c) => [c.id, Math.round(c.score * 100)]));
-console.log("Lighthouse (mobile):", lighthouse);
+const median = (xs) => [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)];
+const lighthouse = Object.fromEntries(Object.keys(results[0]).map((k) => [k, median(results.map((r) => r[k]))]));
+console.log("Lighthouse runs:", results);
+console.log(`Lighthouse (mobile, median of ${RUNS}):`, lighthouse);
 
 writeFileSync(join(OUT, "build.json"), JSON.stringify({ ...stamp, lighthouse }, null, 2));
 console.log("wrote out/build.json");

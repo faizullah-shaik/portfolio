@@ -30,7 +30,7 @@ const title = `${PROFILE.name} · ${PROFILE.role}`;
 const description = PROFILE.resumeSummary;
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://faiz-portfolio.faizullah-shaik-portfolio.workers.dev"),
   title,
   description,
   openGraph: {

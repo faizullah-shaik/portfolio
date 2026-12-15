@@ -46,6 +46,7 @@ export const NAV = [
   { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
   { id: "work", label: "Work" },
+  { id: "lab", label: "Lab" },
   { id: "experience", label: "Experience" },
   { id: "achievements", label: "Achievements" },
   { id: "contact", label: "Contact" },
@@ -131,8 +132,14 @@ export type Project = {
   index: string;
   title: string;
   kicker: string;
+  /** The problem: what the team needed (case-study "Challenge"). */
   description: string;
+  /** What Faiz did (case-study "Approach"). */
   features: string[];
+  /** The result, in one line. Lead with a number when there is a real one. */
+  outcome: string;
+  /** Up to 3 headline numbers shown as stats. Only real, shareable figures; leave empty otherwise. */
+  metrics: { value: string; label: string }[];
   tech: { name: string; logo: string }[];
   github: string | null;
   ui: "release" | "messaging" | "migration";
@@ -145,12 +152,18 @@ export const PROJECTS: Project[] = [
     title: "Client Authentication Hub",
     kicker: "CIBC · DevOps",
     description:
-      "DevOps for the Client Authentication Hub, CIBC's client authentication application for banking services.",
+      "CIBC's Client Authentication Hub, the front door to its banking services, has to ship reliably to both OpenShift and Azure Kubernetes Service, through four environments.",
     features: [
       "CI/CD pipelines in Jenkins and Azure DevOps, with artifact management in Artifactory",
       "Workloads on OpenShift and AKS using reusable Helm charts with per-environment configuration",
       "Releases driven through UAT, PTE, Production and DR",
       "Observability with Splunk and Grafana; service mesh for service-to-service traffic",
+    ],
+    outcome:
+      "One repeatable release path for a bank's client authentication service, from UAT through Production and DR, on two platforms.",
+    metrics: [
+      { value: "4", label: "environments per release" },
+      { value: "2", label: "platforms: OpenShift + AKS" },
     ],
     tech: [
       { name: "OpenShift", logo: "openshift" },
@@ -172,12 +185,17 @@ export const PROJECTS: Project[] = [
     title: "Centralized Messaging Platform",
     kicker: "CIBC · Application Operations",
     description:
-      "CIBC's centralized messaging platform, which sends email, SMS and push alerts to clients.",
+      "CIBC's centralized messaging platform sends clients their email, SMS and push alerts, and its containerized Java services needed a faster, automated release path.",
     features: [
       "Built and deployed containerized Java services on OpenShift",
       "Defined the CI/CD roadmap and built automated pipelines with Jenkins and UrbanCode Deploy",
       "Reusable Helm templates for Java-based services, tailored for each environment",
       "CI/CD pipelines with Jenkins, Git and Azure DevOps: 50% reduction in deployment time",
+    ],
+    outcome: "Deployments for the platform that sends clients their email, SMS and push alerts got 50% faster.",
+    metrics: [
+      { value: "50%", label: "faster deployments" },
+      { value: "3", label: "channels: email, SMS, push" },
     ],
     tech: [
       { name: "OpenShift", logo: "openshift" },
@@ -198,12 +216,18 @@ export const PROJECTS: Project[] = [
     title: "OpenShift 3.11 → 4.10 & Azure Migration",
     kicker: "CIBC · Platform",
     description:
-      "Migrated applications from OpenShift 3.11 to 4.10 and from on-premises OpenShift to Microsoft Azure.",
+      "Applications ran on on-premises OpenShift 3.11, which had reached end of life, and had to move to OpenShift 4.10 and to Microsoft Azure without disrupting releases.",
     features: [
       "Moved workloads from OpenShift 3.11 to OpenShift 4.10",
       "Migrated applications from on-premises OpenShift to Microsoft Azure",
       "Documented and coached application deployments across UAT, PTE, Production and DR",
       "Deployments driven by Helm and CI/CD pipelines",
+    ],
+    outcome:
+      "Applications moved off an end-of-life OpenShift 3.11 platform onto 4.10 and Microsoft Azure, with documented, repeatable deployments.",
+    metrics: [
+      { value: "3.11 → 4.10", label: "OpenShift upgrade" },
+      { value: "On-prem → Azure", label: "cloud migration" },
     ],
     tech: [
       { name: "OpenShift", logo: "openshift" },
@@ -216,6 +240,57 @@ export const PROJECTS: Project[] = [
     ui: "migration",
   },
 ];
+
+export type LabProject = {
+  id: string;
+  title: string;
+  status: "Live" | "Building" | "Personal project";
+  description: string;
+  stack: string[];
+  repo: string | null; // public repo link; null keeps the card but hides the button
+  demo: "chat" | null; // "chat" opens the résumé assistant on this page
+};
+
+/**
+ * Lab: Faiz's own AI/ML and automation work, outside the day job.
+ * TODO(Faiz): confirm the two personal-project descriptions and add repo links when public.
+ */
+export const LAB: LabProject[] = [
+  {
+    id: "ask",
+    title: "Ask my résumé",
+    status: "Live",
+    description:
+      "An AI assistant on this site that answers questions about my experience. A Cloudflare Worker calls Claude, grounded only on my résumé data, with rate limiting and a spend cap.",
+    stack: ["Claude API", "Cloudflare Workers", "TypeScript", "Prompt grounding"],
+    repo: "https://github.com/faizullah-shaik/portfolio/tree/main/chat",
+    demo: "chat",
+  },
+  {
+    id: "bills",
+    title: "Utility Bill Notifier",
+    status: "Personal project",
+    description: "Python automation that uses the Gmail API to find utility bills in my inbox and remind me before they are due.",
+    stack: ["Python", "Gmail API", "Automation"],
+    repo: null,
+    demo: null,
+  },
+  {
+    id: "screener",
+    title: "Retail Stock Screener",
+    status: "Building",
+    description: "A Python screener that pulls market data and ranks retail stocks, my sandbox for data pipelines and scikit-learn models.",
+    stack: ["Python", "pandas", "scikit-learn"],
+    repo: null,
+    demo: null,
+  },
+];
+
+/** What Faiz is learning now, shown under the Lab. */
+export const LEARNING = ["MLOps on Kubernetes", "LLM apps and evals", "scikit-learn", "Model serving on AKS"];
+
+/** Set NEXT_PUBLIC_CHAT_URL at build time to the deployed chat Worker to switch the assistant on. */
+export const CHAT_URL = process.env.NEXT_PUBLIC_CHAT_URL ?? null;
 
 export const CERTIFICATIONS = [{ title: "Microsoft Certified: Azure Developer Associate (AZ-204)", issuer: "Microsoft" }];
 

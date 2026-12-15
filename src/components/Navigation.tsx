@@ -42,7 +42,7 @@ export default function Navigation() {
       },
       { rootMargin: "-45% 0px -50% 0px" },
     );
-    const ids = ["top", "about", "skills", "work", "certifications", "experience", "achievements", "contact"];
+    const ids = ["top", "about", "skills", "work", "lab", "certifications", "experience", "achievements", "contact"];
     ids.forEach((id) => {
       const el = document.getElementById(id);
       if (el) io.observe(el);

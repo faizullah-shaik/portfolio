@@ -1,5 +1,6 @@
 "use client";
 
+import BuildStamp from "@/components/ui/BuildStamp";
 import { useState } from "react";
 import { PROFILE } from "@/lib/data";
 import { scrollToTarget } from "@/lib/scroll";
@@ -55,7 +56,7 @@ export default function Contact() {
     <>
       <section id="contact" className="section contact" aria-labelledby="contact-title">
         <div className="wrap">
-          <p className="tag rv">07 — Contact</p>
+          <p className="tag rv">08 — Contact</p>
           <h2 id="contact-title" className="ct-h">
             <span className="sr-only">Let&apos;s build something together.</span>
             <HopLine text="Let's build" />
@@ -134,7 +135,7 @@ export default function Contact() {
           >
             Back to top ↑
           </a>
-          <span>Built with Next.js</span>
+          <BuildStamp />
         </div>
       </footer>
 
@@ -161,7 +162,7 @@ export default function Contact() {
         @keyframes spin{to{transform:rotate(360deg)}}
         .ct-badge-dot{width:58px;height:58px;border-radius:50%;background:var(--fill);color:var(--on-fill);display:grid;place-items:center;font-size:22px;transition:transform .6s var(--ease)}
         .ct-badge:hover .ct-badge-dot{transform:rotate(45deg) scale(1.08)}
-        .foot{border-top:1px solid var(--line)}
+        .foot{border-top:1px solid var(--line);padding-bottom:72px}
         .foot-in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:26px;font-family:var(--font-mono);font-size:12px;color:var(--mute)}
         .foot-in a:hover{color:var(--ink)}
       `}</style>

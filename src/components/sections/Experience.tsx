@@ -27,7 +27,7 @@ export default function Experience() {
   return (
     <section id="experience" className="section exp" aria-labelledby="exp-title">
       <div className="wrap">
-        <SectionHead index="05" label="Experience" title="Education and work," accent="one path." id="exp-title" />
+        <SectionHead index="06" label="Experience" title="Education and work," accent="one path." id="exp-title" />
 
         <ol ref={trackRef} className="tl">
           <span className="tl-spine" aria-hidden>
